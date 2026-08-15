@@ -20,30 +20,31 @@ const navItems: Array<{ key: NavKey; label: string; icon: IconName }> = [
 function updateLabel(updateState: UpdateState) {
   switch (updateState.status) {
     case 'checking':
-      return 'Checking for updates';
+      return 'Checking app version…';
     case 'available':
-      return 'Update Available';
+      return 'App update available';
     case 'downloading':
-      return 'Downloading…';
+      return 'Downloading app update…';
     case 'installing':
-      return 'Installing…';
+      return 'Installing app update…';
     case 'up-to-date':
-      return 'Up to date';
+      return 'App is up to date';
     case 'failed':
-      return 'Update failed';
+      return 'App update failed';
     case 'not-configured':
-      return 'Updates not configured';
+      return 'App updates unavailable';
     default:
-      return 'Check for updates';
+      return 'Check app version';
   }
 }
 
 export function SideNav({ active, status, onNavigate, updateState, onUpdate }: SideNavProps) {
   const isConnected = status.state === 'connected';
   const isBusy = ['checking', 'downloading', 'installing'].includes(updateState.status);
-  const updateMessage = updateState.latestVersion
-    ? `Installed v${updateState.currentVersion} · latest v${updateState.latestVersion}`
-    : updateState.message;
+  const versionComparison = updateState.latestVersion
+    ? ` · installed v${updateState.currentVersion} · latest v${updateState.latestVersion}`
+    : '';
+  const updateMessage = `NerfTrack app · ${updateState.message}${versionComparison}`;
   return (
     <aside className="side-nav">
       <div className="brand" aria-label="NerfTrack">

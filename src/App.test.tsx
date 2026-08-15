@@ -114,7 +114,7 @@ describe('NerfTrack app shell', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    expect(await screen.findByRole('button', { name: 'Up to date' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'App is up to date' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Settings' }));
     await user.click(screen.getByRole('button', { name: 'Open starter page again' }));
 
